@@ -26,7 +26,7 @@ from marketplace.agent import answer, PROMPT_VERSION
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--live', action='store_true')
-parser.add_argument('--model', choices=['nano', '54'], default='54')
+parser.add_argument('--model', choices=['luna', 'nano', '54'], help='Use luna for GPT-6 Luna; nano is a legacy synonym', default='54')
 parser.add_argument('--scenario', help='Run only one scenario ID from cases.json')
 mode = parser.add_mutually_exclusive_group()
 mode.add_argument('--prepare', help='Prepare one scenario for manual UI testing; leave it loaded')
@@ -94,7 +94,7 @@ def prepare(scenario):
 
 config = ({'alias': 'eval-54', 'model': 'gpt-5.4-2026-03-05', 'input_rate': 2.5, 'output_rate': 15., 'budget': 1.}
           if args.model == '54' else
-          {'alias': 'eval-nano', 'model': 'gpt-5-nano-2025-08-07', 'input_rate': .05, 'output_rate': .4, 'budget': .05})
+          {'alias': 'eval-nano', 'model': 'gpt-6-luna', 'input_rate': .10, 'output_rate': .50, 'budget': .05})
 config['tool_transport'] = 'mcp'
 
 async def ask(scenario, cid, turn, enabled):

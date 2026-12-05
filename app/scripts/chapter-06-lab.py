@@ -57,7 +57,7 @@ def question(role,q,label):
 def cache_challenge():
  # Use different public aliases for model A/B: cache identity includes the requested alias.
  gateway(cache=True,new=True)
- cfg=json.loads((D/'config.yaml').read_text());cfg['model_list'].append({'model_name':'cache-nano','litellm_params':{'model':'openai/gpt-5-nano-2025-08-07','api_key':'os.environ/OPENAI_API_KEY'}})
+ cfg=json.loads((D/'config.yaml').read_text());cfg['model_list'].append({'model_name':'cache-nano','litellm_params':{'model':'openai/responses/gpt-6-luna','api_key':'os.environ/OPENAI_API_KEY'}})
  (D/'config.yaml').write_text(json.dumps(cfg,indent=2));run(['docker','restart','course-ch6-gateway'],stdout=subprocess.DEVNULL)
  wait(G+'/health/liveliness')
  prompt='Return the word READY. Fixture '+uuid.uuid4().hex
@@ -81,7 +81,7 @@ if __name__=='__main__':
  mode=sys.argv[1]
  if mode=='setup':setup()
  elif mode=='model':
-  choices={'gpt54':'openai/gpt-5.4-2026-03-05','nano':'openai/gpt-5-nano-2025-08-07'}
+  choices={'gpt54':'openai/gpt-5.4-2026-03-05','nano':'openai/responses/gpt-6-luna'}
   gateway(choices.get(sys.argv[2],sys.argv[2]))
  elif mode=='questions':
   label=sys.argv[2]

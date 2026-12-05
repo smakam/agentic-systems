@@ -1,5 +1,7 @@
 # Evaluation — Instructor demo and learner exercise
 
+Fresh paired runs use GPT-6 Luna and GPT-5.4. The supplied evaluations retain the model names and scores from the original runs.
+
 Use this document as the starting point. The instructor walkthrough uses recorded results and one live code-evaluator test; learners complete two supplied-answer activities. Neither requires new model calls.
 
 - [Instructor demo](#instructor-demo): orientation, three evaluation examples, then one native evaluator sample test.

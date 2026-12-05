@@ -2,7 +2,7 @@
 
 The core exercise repeats the instructor demo in the normal Test UI. The additional tasks use LiteLLM Playground and the existing Test workspace; no separate environment is required. Exact answer wording, cost and latency vary.
 
-A successful core run keeps `support-model-test` fixed while its actual model definition changes from GPT-5.4 to Nano (optionally GPT-5), then returns to GPT-5.4. The main `support-model` remains unchanged. Both Test keys retain exactly `support-model-test` and `embedding`, without per-key alias redirects. Normal Test SDK Support and Operator requests use these Test identities; specialized evaluation, routing, judge and hosted-runtime paths are separate.
+A successful core run keeps `support-model-test` fixed while its actual model definition changes from GPT-5.4 to Luna (optionally Terra), then returns to GPT-5.4. The main `support-model` remains unchanged. Both Test keys retain exactly `support-model-test` and `embedding`, without per-key alias redirects. Normal Test SDK Support and Operator requests use these Test identities; specialized evaluation, routing, judge and hosted-runtime paths are separate.
 
 For each fresh question, inspect the newest matching Langfuse trace. **Gateway output → Model input → Attributes → metadata → model** identifies the provider model for that call. Check each call, since a single answer can need several model calls. Do not mistake an older Nano trace for the new GPT-5.4 request.
 

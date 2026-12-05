@@ -1,5 +1,7 @@
 # Fieldwork — marketplace and support-agent lab
 
+For the December model changes and upgrade steps, see [Local setup](LOCAL-SETUP.md).
+
 Start with [Local Setup](LOCAL-SETUP.md). The guide covers configuration, service startup, health checks and shutdown. Application commands run from this directory. For optional hosted work, use [Cloud Setup](CLOUD-SETUP.md).
 
 ## Learn through controlled experiments

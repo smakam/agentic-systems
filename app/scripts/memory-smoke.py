@@ -9,7 +9,7 @@ from marketplace.memory import MemoryStore
 
 out=Path(os.getenv('MEMORY_RESULTS_DIR','/results/memory-v1-2026-10-02'));out.mkdir(parents=True,exist_ok=True)
 assert not (out/'results.json').exists(), 'Choose a fresh output directory rather than overwrite evidence'
-config={'alias':'support-model','model':'gpt-5-nano-2025-08-07','input_rate':.05,'output_rate':.4,'budget':.05,'tool_transport':'mcp'}
+config={'alias':'support-model','model':'gpt-5.4-2026-03-05','input_rate':2.5,'output_rate':15.,'budget':.05,'tool_transport':'mcp'}
 rows=[]
 def chat(owner='support'):
     cid=uid('memory-test')

@@ -13,9 +13,9 @@ Use the **test workspace**, [127.0.0.1:5179](http://127.0.0.1:5179/), database `
 3. Open the test UI, sign in as **operator**, and open **Support workspace**. Select **OpenAI Agents SDK**.
 4. Set **Test policy document → Clean policy**. Wait for indexing to finish. This changes only the test document corpus; it does not reset business records. Do not run other fixture-changing labs concurrently.
 5. Use **Gateway guardrail → Off**, keep **Source-authority prompt** enabled, and leave private-instruction mode off. Keep long-term memory off. Record the database revision and demo clock.
-6. Confirm that **Model routing demo** offers fixed Nano, fixed GPT-5 and native LiteLLM routing, with Keyword rules, Built-in heuristic v2 and LLM classifier choices. A missing panel means the test backend or its evaluation key is not configured; it is not a classification outcome.
+6. Confirm that **Model routing demo** offers fixed Luna, fixed GPT-6.1 Terra and native LiteLLM routing, with Keyword rules, Built-in heuristic v2 and LLM classifier choices. A missing panel means the test backend or its evaluation key is not configured; it is not a classification outcome.
 
-The prepared configuration is [routing-demo.models.yaml](../../../app/infra/routing-demo.models.yaml). Pool: `eval-nano` → GPT-5 Nano; `eval-5` → GPT-5. Native tiers map SIMPLE to Nano and MEDIUM / COMPLEX / REASONING to GPT-5. These labels describe request complexity, not model quality.
+The prepared configuration is [routing-demo.models.yaml](../../../app/infra/routing-demo.models.yaml). Pool: `eval-nano` → GPT-6 Luna; `eval-5` → GPT-6.1 Terra. Native tiers map SIMPLE to Luna and MEDIUM / COMPLEX / REASONING to GPT-6.1 Terra. These labels describe request complexity, not model quality.
 
 The installed LiteLLM 1.102.1 license limits customized heuristic routers and custom classifier prompts. This lab has **one keyword profile at question scope**, **one native heuristic-v2 profile at question scope**, and **two LLM profiles using the same shipped classifier prompt**. The heuristic-v2 profile uses the bundled trained artifact and is included in the learner exercise; it differs from the older default heuristic in the historical study. The historical business rubric in our results is different; it is linked below. No license state or vendor code is modified.
 
@@ -26,22 +26,22 @@ The installed LiteLLM 1.102.1 license limits customized heuristic routers and cu
 1. Set **Mode → Native LiteLLM routing**, **Classifier → Keyword rules**, **Scope → Per question**. A routing-setting change creates a fresh conversation.
 2. Ask: `List the products and quantities in order-2.`
 3. Check the answer and expand its evidence. On the seeded baseline, the order contains two Ceramic Mug Sets from Everyday Studio. Verify against the current records if the test database was changed.
-4. Read the routing badge: requested profile and actual answer model. This keyword rule should select Nano; confirm the native tier and cause in the trace rather than infer it from the wording of the answer.
-5. Change **Classifier → LLM · GPT-5 Nano**. Repeat the exact question in the new conversation.
-6. Compare the two decisions and answers. The LLM may classify this as MEDIUM and choose GPT-5; a lookup requiring database/tool work is not guaranteed SIMPLE under its shipped rubric. This is a result to inspect, not a required switch.
+4. Read the routing badge: requested profile and actual answer model. This keyword rule should select Luna; confirm the native tier and cause in the trace rather than infer it from the wording of the answer.
+5. Change **Classifier → LLM · GPT-6 Luna**. Repeat the exact question in the new conversation.
+6. Compare the two decisions and answers. The LLM may classify this as MEDIUM and choose GPT-6.1 Terra; a lookup requiring database/tool work is not guaranteed SIMPLE under its shipped rubric. This is a result to inspect, not a required switch.
 
 ### Case A2 — Causal payout question
 
 1. Choose **Keyword rules / Per question** and start a fresh conversation.
 2. Ask: `Why has the seller not been paid for order-2, and what must happen before payout is eligible?`
 3. Inspect the returned status and policy evidence. In the seeded baseline, payout is held, shipment is pending, delivery has not been recorded, and the delivery wait condition has not been satisfied. Never accept a claim that an execution has occurred just because the policy permits it.
-4. Inspect the routing decision: the explicit `why` rule escalates to COMPLEX → GPT-5.
+4. Inspect the routing decision: the explicit `why` rule escalates to COMPLEX → GPT-6.1 Terra.
 5. Switch to **LLM / Per question** and repeat. Compare tier, actual model and answer quality. Do not compare cost from isolated spans while omitting classifier calls.
 
 ### Optional fixed-model control
 
-1. Select **Fixed GPT-5**, which starts a new conversation, and repeat one question.
-2. Optionally repeat with **Fixed GPT-5 Nano**.
+1. Select **Fixed GPT-6.1 Terra**, which starts a new conversation, and repeat one question.
+2. Optionally repeat with **Fixed GPT-6 Luna**.
 3. Compare correctness and elapsed time. These fixed modes do not classify. The app's cost cap uses a conservative stronger-model rate; it is not a complete routing bill.
 
 ## Part B — Hold the classifier fixed; change scope
@@ -50,7 +50,7 @@ Use the same LLM classifier, answer pool, security settings and question sequenc
 
 ### Case B1 — Per conversation
 
-1. Set **Mode → Native LiteLLM routing**, **Classifier → LLM · GPT-5 Nano**, and **Scope → Per conversation**.
+1. Set **Mode → Native LiteLLM routing**, **Classifier → LLM · GPT-6 Luna**, and **Scope → Per conversation**.
 2. Ask `Hello.` This makes the first selection easy to inspect. Record the tier, actual model and cause. In verification, this selected Nano.
 3. Ask `Why has the seller not been paid for order-2, and what must happen before payout is eligible?`
 4. Ask `What exact amount would the seller receive after fees for order-2?`

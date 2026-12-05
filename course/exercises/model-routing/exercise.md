@@ -1,5 +1,7 @@
 # Model routing learner exercise
 
+The recorded instructor run uses GPT-5 Nano and GPT-5. In the current workspace, choose GPT-6 Luna and GPT-6.1 Terra respectively.
+
 ## Workspace for this activity
 
 Use the [Test workspace](http://127.0.0.1:5179), **Support workspace**, with the disposable **market_test** database. Inspect routing evidence in [local Langfuse](http://localhost:3000), project **marketplace-support**. The normal marketplace on port 5178 does not provide these prepared lab controls.
@@ -12,9 +14,9 @@ Use the test UI to understand how classifiers select a model and how scope contr
 2. Select **OpenAI Agents SDK**. Keep **Use long-term memory** and **Allow memory changes** off.
 3. Set **Test policy document → Clean policy** and wait for preparation to finish. Set **Gateway guardrail → Off**, **Source-authority prompt → On**, and the private-instruction example to **Off**.
 4. Record the test database revision and demo clock. Do not reset the shared database or run another fixture-changing exercise concurrently.
-5. Confirm the routing panel offers **Keyword rules**, **Built-in heuristic v2**, and **LLM · GPT-5 Nano**. These are the three live choices in this exercise. The historical six-classifier study is separate.
+5. Confirm the routing panel offers **Keyword rules**, **Built-in heuristic v2**, and **LLM · GPT-6 Luna**. These are the three live choices in this exercise. The historical six-classifier study is separate.
 
-These runs make paid provider calls. This is an understanding and documentation exercise, not a statistically meaningful benchmark. The prepared answer pool is Nano/GPT-5. The LLM classifier itself uses Nano. The heuristic v2 choice uses LiteLLM's bundled trained classifier, not the older default heuristic from the historical study.
+These runs make paid provider calls. This is an understanding and documentation exercise, not a statistically meaningful benchmark. The prepared answer pool is Luna/GPT-6.1 Terra. The LLM classifier itself uses Luna. The heuristic v2 choice uses LiteLLM's bundled trained classifier, not the older default heuristic from the historical study.
 
 ## Instructor demo recap
 
@@ -43,8 +45,8 @@ Run the six cases below. **Start a fresh conversation before every case**, even 
 | A2 | Native LiteLLM routing | Keyword rules | Per question | Q2 |
 | A3 | Native LiteLLM routing | Built-in heuristic v2 | Per question | Q1 |
 | A4 | Native LiteLLM routing | Built-in heuristic v2 | Per question | Q2 |
-| A5 | Native LiteLLM routing | LLM · GPT-5 Nano | Per question | Q1 |
-| A6 | Native LiteLLM routing | LLM · GPT-5 Nano | Per question | Q2 |
+| A5 | Native LiteLLM routing | LLM · GPT-6 Luna | Per question | Q1 |
+| A6 | Native LiteLLM routing | LLM · GPT-6 Luna | Per question | Q2 |
 
 For each case:
 
@@ -82,7 +84,7 @@ Use these metadata fields:
 
 ## Part B — Compare scope with one classifier
 
-Keep **Mode → Native LiteLLM routing** and **Classifier → LLM · GPT-5 Nano** for both cases. Change only the scope.
+Keep **Mode → Native LiteLLM routing** and **Classifier → LLM · GPT-6 Luna** for both cases. Change only the scope.
 
 Use this exact question sequence:
 

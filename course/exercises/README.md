@@ -4,6 +4,8 @@ Open the exercise for your topic first. Its workspace/setup section identifies t
 
 Solutions use **solutions/answers.md** consistently. Instructor guides are for demonstration; fixture, implementation, evidence and verification files are supporting material, not extra assignments.
 
+For the current labs, select GPT-6 Luna for the former GPT-5 Nano option and GPT-6.1 Terra for GPT-5. GPT-5.4 remains the default. See the [local setup guide](../../app/LOCAL-SETUP.md) to update an existing installation.
+
 | Topic | Start here |
 |---|---|
 | First agent | [Exercise](first-agent/exercise.md) · [Answers](first-agent/solutions/answers.md) |

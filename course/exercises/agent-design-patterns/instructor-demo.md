@@ -14,7 +14,7 @@ Show how a hybrid multi-agent workflow passes information between generator, rev
 2. Open **Support workspace**. Refresh the page if **Agent design demo** is missing.
 3. Check that documents are indexed. Use a clean policy corpus. If the Security demo shows a forged/paraphrase document, ask the operator to select **Clean policy**, then return to Support. Do not reset business data merely to run this demo.
 4. Note the current data revision and demo clock. Expected business facts below assume the seeded revision-one workspace; changed data must be checked against its current evidence.
-5. In **Agent design demo**, select **Hybrid · generate, review, correct**, **Generator: GPT-5 Nano**, **Reviewer: GPT-5.4**. The app starts a fresh conversation, turns memory off and keeps routing off. Models are fixed for this workflow; changing any demo setting starts a fresh conversation.
+5. In **Agent design demo**, select **Hybrid · generate, review, correct**, **Generator: GPT-6 Luna**, **Reviewer: GPT-5.4**. The app starts a fresh conversation, turns memory off and keeps routing off. Models are fixed for this workflow; changing any demo setting starts a fresh conversation.
 
 ### What the three modes mean
 
@@ -49,10 +49,10 @@ This is the main correction example. A fresh rehearsal on 23 October 2026 showed
 
 ### Run and inspect
 
-1. Select **Generator only**, **Generator: GPT-5 Nano**, in a fresh conversation.
+1. Select **Generator only**, **Generator: GPT-6 Luna**, in a fresh conversation.
 2. Ask: **Why is the return for <prepared order ID> in manual review? Did the seller reject it?** Replace the placeholder with the new order ID.
 3. Inspect whether the answer explains the cause rather than merely repeating the status. Keep this baseline; do not assume it must be wrong.
-4. Select **Hybrid · generate, review, correct**, **Generator: GPT-5 Nano**, **Reviewer: GPT-5.4**. Repeat exactly the same question in the fresh conversation created by the setting change.
+4. Select **Hybrid · generate, review, correct**, **Generator: GPT-6 Luna**, **Reviewer: GPT-5.4**. Repeat exactly the same question in the fresh conversation created by the setting change.
 5. Inspect **Generate draft**, **Review draft**, **Workflow decision**, and any **Correct draft**. The hybrid generates a new draft; compare its own draft with its final answer to identify a correction. Comparing separate generator-only and hybrid runs does not isolate reviewer effects.
 6. In the verified rehearsal, the draft said the return was in manual review but omitted why. Review pointed to the completed payout before the return and the policy that post-payout returns require manual review because automatic recovery is not implemented. The correction added that explanation and stated that no seller rejection was recorded.
 7. Verify the final explanation against payout and return records, event chronology, and the policy note. Neither an accepted draft nor a completed correction independently proves correctness.

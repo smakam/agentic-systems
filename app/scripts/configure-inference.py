@@ -12,16 +12,16 @@ ROUTES = {
     "openai": {
         "support-model": "openai/gpt-5.4-2026-03-05",
         "embedding": "openai/text-embedding-3-small",
-        "eval-nano": "openai/gpt-5-nano-2025-08-07",
+        "eval-nano": "openai/responses/gpt-6-luna",
         "eval-54": "openai/gpt-5.4-2026-03-05",
-        "eval-5": "openai/gpt-5",
+        "eval-5": "openai/responses/gpt-6.1-terra",
     },
     "openrouter": {
         "support-model": "openrouter/openai/gpt-5.4",
         "embedding": "openrouter/openai/text-embedding-3-small",
-        "eval-nano": "openrouter/openai/gpt-5-nano",
+        "eval-nano": "openrouter/openai/gpt-6-luna",
         "eval-54": "openrouter/openai/gpt-5.4",
-        "eval-5": "openrouter/openai/gpt-5",
+        "eval-5": "openrouter/openai/gpt-6.1-terra",
     },
 }
 

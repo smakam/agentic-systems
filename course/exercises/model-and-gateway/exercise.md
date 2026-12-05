@@ -28,9 +28,9 @@ Keep your results locally and compare them with the reference solution. Nothing 
 2. In LiteLLM **Models + Endpoints**, find `support-model-test`. Record its mapped model. Also confirm the main `support-model` remains mapped to GPT-5.4.
 3. Start a fresh Support conversation and ask: **What is the current returns policy?** Save the answer, cited policy evidence and trace reference.
 4. In that new Langfuse trace, inspect **Gateway output → Model input → Attributes → metadata → model**. Record the actual provider model for each model call. The generation's alias alone does not prove the resolved model.
-5. Choose **GPT-5 Nano** in the Test mapping control. The control starts a fresh conversation. Refresh LiteLLM and confirm the same Test alias now maps to Nano.
-6. Ask the identical question with unchanged data and controls. Compare the new answer and evidence, and verify Nano in this new trace. Model-chosen tools and the number of calls may differ.
-7. Optionally repeat with GPT-5. Use a new conversation for every mapping and check the newest trace rather than an earlier test.
+5. Choose **GPT-6 Luna** in the Test mapping control. The control starts a fresh conversation. Refresh LiteLLM and confirm the same Test alias now maps to Luna.
+6. Ask the identical question with unchanged data and controls. Compare the new answer and evidence, and verify Luna in this new trace. Model-chosen tools and the number of calls may differ.
+7. Optionally repeat with GPT-6.1 Terra. Use a new conversation for every mapping and check the newest trace rather than an earlier test.
 8. Finish with **Restore default** and verify `support-model-test` is back on GPT-5.4. Confirm the main alias is unchanged.
 
 The selector changes the Test alias's actual model definition. It does not change key permissions or redirect a key to an evaluation alias. Both Test keys continue to allow only `support-model-test` and `embedding`. This mapping applies to normal SDK Support and Operator requests throughout Test; specialized routing, evaluation, judge and hosted-runtime paths are separate.
@@ -40,8 +40,8 @@ The selector changes the Test alias's actual model definition. It does not chang
 | Model | Alias / resolved model | Correctness and policy evidence | Tool behavior | Tokens / estimated spend | Latency | Trace |
 |---|---|---|---|---|---|---|
 | GPT-5.4 | | | | | | |
-| GPT-5 Nano | | | | | | |
-| GPT-5 (optional) | | | | | | |
+| GPT-6 Luna | | | | | | |
+| GPT-6.1 Terra (optional) | | | | | | |
 
 Explain which mapping you would choose for this workload and why. One policy question does not establish a general model-quality ranking. Include evidence that the Test default was restored and the main mapping stayed unchanged.
 

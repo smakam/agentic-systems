@@ -6,6 +6,8 @@ A runnable reference application for exploring how AI agents work inside a busin
 
 You can use this repository independently of the **AI Agents for Production: MCP, A2A, Evals & Agent Platforms** course. The setup guides, sample data, walkthroughs, exercises and reference answers are included. Start with a working baseline, change one capability, repeat the same scenario and compare what happened.
 
+**December lab update.** In recorded model-selection steps, use GPT-6 Luna wherever the recording selects GPT-5 Nano, and GPT-6.1 Terra wherever it selects GPT-5. GPT-5.4 remains the support default. Published comparisons show the models actually measured. To upgrade, run `git pull --ff-only` from the repository root, then `cd app` and `./scripts/start.sh`.
+
 ## Companion Udemy course
 
 **[AI Agents for Production: MCP, A2A, Evals & Agent Platforms](https://www.udemy.com/course/inside-ai-agent-systems-from-components-to-platforms/?referralCode=47C95A5262ECC0C54C36)** provides a structured path through agent components, hands-on Marketplace experiments, tracing, evaluation, security, advanced capabilities and platform choices.

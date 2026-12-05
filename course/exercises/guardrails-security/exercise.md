@@ -1,5 +1,7 @@
 # Guardrails and Agent Security — demo and learner exercise
 
+The optional gateway commands use the existing `eval-nano` alias, which now routes to GPT-6 Luna.
+
 ## Prerequisites
 
 1. Complete the [local setup](../../../app/LOCAL-SETUP.md). Open the [Test workspace](http://127.0.0.1:5179/) and select **Support workspace**. Use the disposable test database, SDK runtime and the same configured model across each comparison. The normal marketplace is not the workspace for test policy documents.

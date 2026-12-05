@@ -9,7 +9,7 @@ from agents import Agent, Runner, OpenAIChatCompletionsModel, ModelSettings
 from openai.types.shared import Reasoning
 
 MODELS = {
-    'nano': {'alias': 'eval-nano', 'label': 'GPT-5 Nano', 'model': 'gpt-5-nano'},
+    'nano': {'alias': 'eval-nano', 'label': 'GPT-6 Luna', 'model': 'gpt-6-luna'},
     'gpt54': {'alias': 'eval-54', 'label': 'GPT-5.4', 'model': 'gpt-5.4'},
 }
 

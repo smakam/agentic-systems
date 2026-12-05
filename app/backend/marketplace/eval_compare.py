@@ -10,7 +10,7 @@ from .eval_grading import checks,judge_payload,parse_judge,JUDGE_PROMPT,RUBRIC_V
 from .tools import client
 
 JUDGE={'alias':'eval-judge','model':'claude-opus-5-5','route':'anthropic/claude-opus-5-5','input_rate':4.,'output_rate':20.}
-MODELS=[{'alias':'eval-nano','model':'gpt-5-nano-2025-08-07','input_rate':.05,'output_rate':.40,'budget':1.0},
+MODELS=[{'alias':'eval-nano','model':'gpt-6-luna','input_rate':.10,'output_rate':.50,'budget':1.0},
         {'alias':'eval-54','model':'gpt-5.4-2026-03-05','input_rate':2.5,'output_rate':15.,'budget':1.0}]
 
 def dump(path,value):
@@ -22,8 +22,8 @@ def manifest():
     hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in root.glob('*.py')}
     return {'source_hashes':hashes,'ontology_hash':hashlib.sha256((DATA/'ontology.json').read_bytes()).hexdigest(),
             'limits':{'turns':8,'seconds':150,'completion_tokens':4096,'reasoning':'low'},
-            'pricing_sources':['https://developers.openai.com/api/docs/models/gpt-5.4','https://developers.openai.com/api/docs/models/gpt-5-nano','https://platform.claude.com/docs/en/models/opus-5-5/overview'],
-            'pricing_checked':'2026-09-28','judge_model':JUDGE['model'],'judge_route':JUDGE['route'],'judge_rubric':RUBRIC_VERSION,
+            'pricing_sources':['https://developers.openai.com/api/docs/models/gpt-5.4','https://developers.openai.com/api/docs/models/gpt-6-luna','https://platform.claude.com/docs/en/models/opus-5-5/overview'],
+            'luna_pricing_checked':'2026-12-05','other_pricing_checked':'2026-09-28','judge_model':JUDGE['model'],'judge_route':JUDGE['route'],'judge_rubric':RUBRIC_VERSION,
             'human_review':'pending for every answer; automated scores are provisional'}
 
 async def prepare_embeddings(out,dry):
@@ -131,7 +131,7 @@ async def main(args):
                         'human_review':{'status':'pending','correctness':None,'agree_with_judge':None,'notes':''},'status':'running'}
                 if existing:raise RuntimeError('Interrupted scenario requires a new experiment directory; preserve partial cost/history')
                 saved=reuse.get(key)
-                if saved and (len(saved['turns'])!=len(qs) or saved['fixture_hash']!=record['fixture_hash']):saved=None
+                if saved and (saved.get('model') != model['model'] or len(saved['turns'])!=len(qs) or saved['fixture_hash']!=record['fixture_hash']):saved=None
                 if args.grade_only and not saved:raise RuntimeError('Grade-only requires saved answers for every requested case')
                 if saved:
                     record['reused_from']=str(args.reuse_from)

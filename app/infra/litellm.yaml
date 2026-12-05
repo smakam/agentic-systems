@@ -9,7 +9,7 @@ model_list:
       api_key: os.environ/OPENAI_API_KEY
   - model_name: eval-nano
     litellm_params:
-      model: openai/gpt-5-nano-2025-08-07
+      model: openai/responses/gpt-6-luna
       api_key: os.environ/OPENAI_API_KEY
   - model_name: eval-54
     litellm_params:
@@ -17,7 +17,7 @@ model_list:
       api_key: os.environ/OPENAI_API_KEY
   - model_name: eval-5
     litellm_params:
-      model: openai/gpt-5
+      model: openai/responses/gpt-6.1-terra
       api_key: os.environ/OPENAI_API_KEY
   - model_name: eval-judge
     litellm_params:

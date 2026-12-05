@@ -42,6 +42,21 @@ if not registered:
     call('/model/new','POST',{'model_name':TEST_ALIAS,'litellm_params':{'model':model,'api_key':credential},'model_info':{'id':TEST_MODEL_ID,'description':'Test workspace support model; editable independently of the main support alias'}})
 elif len(registered)!=1 or registered[0].get('model_info',{}).get('id')!=TEST_MODEL_ID or not registered[0].get('model_info',{}).get('db_model'):
     raise SystemExit('Unexpected Test support alias; review before changing it')
+else:
+    current_model=registered[0]['litellm_params']['model']
+    replacements={
+        'openai/gpt-5-nano-2025-08-07':'openai/responses/gpt-6-luna',
+        'openai/gpt-5-nano':'openai/responses/gpt-6-luna',
+        'openai/gpt-5':'openai/responses/gpt-6.1-terra',
+        'openrouter/openai/gpt-5-nano':'openrouter/openai/gpt-6-luna',
+        'openrouter/openai/gpt-5':'openrouter/openai/gpt-6.1-terra',
+    }
+    if current_model in replacements:
+        expected=replacements[current_model]
+        call('/model/update','POST',{'model_info':{'id':TEST_MODEL_ID},'litellm_params':{'model':expected}})
+        saved=[m for m in call('/model/info')['data'] if m.get('model_info',{}).get('id')==TEST_MODEL_ID]
+        if len(saved)!=1 or saved[0]['litellm_params']['model']!=expected:
+            raise SystemExit('Could not confirm the migrated Test model mapping')
 for name,alias in [('TEST_SUPPORT_GATEWAY_KEY','marketplace-test-support'),('TEST_OPERATOR_GATEWAY_KEY','marketplace-test-operator')]:
     models=[TEST_ALIAS,'embedding']
     key=values.get(name)

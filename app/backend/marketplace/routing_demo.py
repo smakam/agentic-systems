@@ -7,8 +7,8 @@ from opentelemetry import trace
 
 POLICIES = {
     'off': {'label': 'Normal support model'},
-    'fixed_nano': {'label': 'Fixed GPT-5 Nano', 'alias': 'eval-nano', 'model': 'gpt-5-nano'},
-    'fixed_gpt5': {'label': 'Fixed GPT-5', 'alias': 'eval-5', 'model': 'gpt-5'},
+    'fixed_nano': {'label': 'Fixed GPT-6 Luna', 'alias': 'eval-nano', 'model': 'gpt-6-luna'},
+    'fixed_gpt5': {'label': 'Fixed GPT-6.1 Terra', 'alias': 'eval-5', 'model': 'gpt-6.1-terra'},
 }
 for classifier in ('keyword', 'heuristic', 'llm'):
     for scope in (('question',) if classifier != 'llm' else ('conversation', 'question')):

@@ -24,7 +24,7 @@ class GatewayDemoTests(unittest.IsolatedAsyncioTestCase):
  async def test_changes_alias_definition_not_keys_or_main_model(self):
   with patch.object(demo,'require_enabled'),patch.object(demo,'client',self.api):
    state=await demo.set_model('nano');self.assertEqual(state['requested_alias'],demo.ALIAS);self.assertEqual(state['choice'],'nano')
-   self.assertEqual(self.keys,self.before[0]);self.assertEqual(self.rows[0],self.before[1][0]);self.assertEqual(self.rows[1]['litellm_params']['model'],'openai/gpt-5-nano-2025-08-07')
+   self.assertEqual(self.keys,self.before[0]);self.assertEqual(self.rows[0],self.before[1][0]);self.assertEqual(self.rows[1]['litellm_params']['model'],'openai/responses/gpt-6-luna')
    self.assertNotIn('test-support-key',str(state));self.assertNotIn('admin-test',str(state));self.assertEqual(demo.configuration(state)['alias'],demo.ALIAS)
    self.assertEqual((await demo.set_model('gpt54'))['choice'],'gpt54')
  async def test_ambiguous_failure_restores_alias_definition(self):
@@ -51,7 +51,7 @@ class GatewayDemoTests(unittest.IsolatedAsyncioTestCase):
  async def test_openrouter_preserves_provider(self):
   self.rows[1]['litellm_params']['model']='openrouter/openai/gpt-5.4'
   with patch.object(demo,'require_enabled'),patch.object(demo,'client',self.api):
-   state=await demo.set_model('nano');self.assertEqual(state['model'],'openrouter/openai/gpt-5-nano')
+   state=await demo.set_model('nano');self.assertEqual(state['model'],'openrouter/openai/gpt-6-luna')
 
 class GatewayDemoApiTests(unittest.TestCase):
  def setUp(self):

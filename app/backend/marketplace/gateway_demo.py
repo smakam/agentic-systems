@@ -6,12 +6,12 @@ ALIAS='support-model-test'
 MODEL_ID='marketplace-test-support-model'
 MODELS={
  'gpt54':{'label':'GPT-5.4 (default)','model':'gpt-5.4-2026-03-05','input_rate':2.5,'output_rate':15.0},
- 'nano':{'label':'GPT-5 Nano','model':'gpt-5-nano-2025-08-07','input_rate':.05,'output_rate':.40},
- 'gpt5':{'label':'GPT-5','model':'gpt-5','input_rate':1.25,'output_rate':10.0},
+ 'nano':{'label':'GPT-6 Luna','model':'gpt-6-luna','input_rate':.10,'output_rate':.50},
+ 'gpt5':{'label':'GPT-6.1 Terra','model':'gpt-6.1-terra','input_rate':1.0,'output_rate':5.0},
 }
 PROVIDERS={
- 'openai':{'gpt54':'openai/gpt-5.4-2026-03-05','nano':'openai/gpt-5-nano-2025-08-07','gpt5':'openai/gpt-5'},
- 'openrouter':{'gpt54':'openrouter/openai/gpt-5.4','nano':'openrouter/openai/gpt-5-nano','gpt5':'openrouter/openai/gpt-5'},
+ 'openai':{'gpt54':'openai/gpt-5.4-2026-03-05','nano':'openai/responses/gpt-6-luna','gpt5':'openai/responses/gpt-6.1-terra'},
+ 'openrouter':{'gpt54':'openrouter/openai/gpt-5.4','nano':'openrouter/openai/gpt-6-luna','gpt5':'openrouter/openai/gpt-6.1-terra'},
 }
 KEYS=(('LITELLM_API_KEY','marketplace-test-support'),('OPERATOR_GATEWAY_KEY','marketplace-test-operator'))
 class Unavailable(RuntimeError):pass

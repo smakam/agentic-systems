@@ -28,9 +28,9 @@ MAX_SECONDS=int(os.getenv('AGENT_MAX_SECONDS','150'))
 MAX_COMPLETION_TOKENS=int(os.getenv('AGENT_MAX_COMPLETION_TOKENS','4096'))
 MAX_ESTIMATED_COST=float(os.getenv('AGENT_MAX_ESTIMATED_COST_USD','0.05'))
 class CostBudgetExceeded(RuntimeError): pass
-# Prices are explicit per configuration; default preserves the interactive nano baseline.
+# Prices are explicit per configuration; the default uses the normal GPT-5.4 support route.
 class BudgetHooks(RunHooks):
-    def __init__(self, input_rate=.05, output_rate=.40, budget=None):
+    def __init__(self, input_rate=2.5, output_rate=15.0, budget=None):
         self.input_tokens=0; self.output_tokens=0; self.cached_tokens=0
         self.input_rate=input_rate; self.output_rate=output_rate
         self.budget=MAX_ESTIMATED_COST if budget is None else budget
@@ -156,7 +156,7 @@ async def _run_answer(conversation_id,question,ctx,server,stack, *, evaluation_c
     history_session=None
     from . import response_cache_demo
     stack.enter_context(response_cache_demo.capture())
-    hooks=BudgetHooks(config.get('input_rate',float(os.getenv('AGENT_INPUT_RATE','.05'))),config.get('output_rate',float(os.getenv('AGENT_OUTPUT_RATE','.40'))),config.get('budget'))
+    hooks=BudgetHooks(config.get('input_rate',float(os.getenv('AGENT_INPUT_RATE','2.5'))),config.get('output_rate',float(os.getenv('AGENT_OUTPUT_RATE','15.0'))),config.get('budget'))
     with Session.begin() as db:
         db.add(Run(id=run_id,conversation_id=conversation_id,revision=ctx.snapshot['revision'],question=question,status='running',created_at=datetime.now(timezone.utc),evidence={},metrics={}))
     direct_tools=[function_tool(fn) for fn in build_tool_functions(ctx)] if server is None else []
@@ -275,7 +275,7 @@ For counts and aggregates, lead with the count and state the actual date range u
             else:
                 result=await asyncio.wait_for(Runner.run(agent,question_input,session=history_session,max_turns=1 if config.get('loop_mode')=='turn_limit' else MAX_TURNS,hooks=hooks),timeout=MAX_SECONDS)
                 final=str(result.final_output)
-            metrics={'requests':hooks.requests,'input_tokens':hooks.input_tokens,'output_tokens':hooks.output_tokens,'total_tokens':hooks.input_tokens+hooks.output_tokens,'model':config.get('model',os.getenv('OPENAI_MODEL','gpt-5-nano')),'price_status':'uncached list-rate estimate, excludes embeddings; not an invoice','estimated_model_cost_usd':round(hooks.cost,8)}
+            metrics={'requests':hooks.requests,'input_tokens':hooks.input_tokens,'output_tokens':hooks.output_tokens,'total_tokens':hooks.input_tokens+hooks.output_tokens,'model':config.get('model',os.getenv('OPENAI_MODEL','gpt-5.4-2026-03-05')),'price_status':'uncached list-rate estimate, excludes embeddings; not an invoice','estimated_model_cost_usd':round(hooks.cost,8)}
             if observation:
                 observation.update(output=final)
                 metrics['trace_id']=observation.trace_id
@@ -329,7 +329,7 @@ For counts and aggregates, lead with the count and state the actual date range u
         metrics.update(input_tokens=hooks.input_tokens,output_tokens=hooks.output_tokens,cached_input_tokens=hooks.cached_tokens,
                        requests=hooks.requests,estimated_model_cost_usd=round(hooks.cost,8))
         if evaluation_config:
-            metrics.update(tool_attempts=hooks.tool_attempts,prompt_hash=hooks.prompt_hash,model=config.get('model',os.getenv('OPENAI_MODEL','gpt-5-nano')),
+            metrics.update(tool_attempts=hooks.tool_attempts,prompt_hash=hooks.prompt_hash,model=config.get('model',os.getenv('OPENAI_MODEL','gpt-5.4-2026-03-05')),
                            preloaded_history=False)
         if server:
             try:
